@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to do list</title>
+</head>
+<body>
+    <input type="text" placeholder="Enter a Task" id="taskInput">
+
+    <button id="add">Add Task</button>
+
+    <ul id="list">List</ul>
+
+</body>
+</html>
+<script>
+
+    let taskInput = document.getElementById('taskInput')
+    let add = document.getElementById('add')
+    let list = document.getElementById('list')
+
+    let tasks = [];
+
+    add.addEventListener('click', addTask);
+
+    //tasks.push = (taskInput.value);
+
+    function addTask() {
+        let task = taskInput.value.trim();
+
+        if (task === ''){
+            alert('Enter a Schedule')
+            return;
+        }
+        
+    
+        tasks.push(task);
+
+        list.innerHTML= ''
+
+    for ( let i = 0; i < tasks.length; i++){
+
+            let li = document.createElement('li');
+            li.textContent = tasks[i];
+
+            let editButton = createElement('Button');
+            editButton.textContent = 'Edit';
+
+            let deleteButton = createElement('Button');
+            deleteButton = 'Delete';
+
+            li.appendChild(editButton);
+            li.appendChild(deleteButton);
+
+
+            list.appendChild(li);
+    }
+        taskInput.value ='';
+
+
+
+    }
+
+    deleteButton.onclick = function (){
+        tasks.splice(i, 1);
+        addTaskList();
+
+    }
+
+
+
+   // function displayTask() {
+     //   list.innerHTML =''
+       // for (let i = 0; i < tasks.length; i++){
+
+//        }
+  //  }
+    
+    
+</script>

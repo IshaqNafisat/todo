@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="inputTask">
+
+    <button onclick="create()">To do</button>
+
+    <div id="preview">
+
+
+    </div>
+</body>
+</html>
+
+<script>
+
+    let allTodo =[];
+    let inputTask = document.getElementById('inputTask')
+    let previewDiv = document.getElementById('preview')
+
+    function create(){
+        alert('it works');
+        let inputTaskValue = inputTask.value.trim();
+        allTodo.push(inputTaskValue);
+        displayTodo();
+    
+       //console.log(allTodo);
+        inputTask.value = '';
+    }
+
+    function editTodo(w){
+        console.log(`go and edit the value on index ${w}`);
+        
+    }
+
+    function deleteTodo(i){
+        allTodo.splice(i, 1);
+        displayTodo();
+    }
+
+
+        function displayTodo(){
+            previewDiv.innerHTML='';
+            for (let index = 0; index < allTodo.length; index++) {
+            
+            previewDiv.innerHTML +=  `<p> ${allTodo[index]}
+                <button onclick = "editTodo(${index})"> edit</button> 
+                <button  onclick = "deleteTodo(${index})"> delete </button> </p>`;
+
+        }
+        }    
+
+
+        //show the user, no todo is available.
+        // a validation
+        //delete button should work too.
+        //read on higher Array
